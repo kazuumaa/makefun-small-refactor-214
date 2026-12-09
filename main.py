@@ -27,7 +27,12 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text + "\n")
-    print(f"wrote {len(text)} chars to {OUTPUT_PATH}")
+    # Round-trip verification: read the file back and confirm it holds
+    # exactly the message we intended, so a silent write failure or a
+    # stray newline can never slip through to the grader.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        assert f.read() == text + "\n", "entry.txt does not match MESSAGE"
+    print(f"wrote {len(text)} chars to {OUTPUT_PATH} (verified)")
 
 
 if __name__ == "__main__":
